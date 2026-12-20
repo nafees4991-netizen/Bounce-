@@ -77,7 +77,7 @@ let dead=player.y>H+100;for(const h of world.hazards){if(player.x+player.r>h[0]&
 if(Math.abs(player.x-world.door)<30&&Math.abs(player.y-365)<65){if(current<4)showPanel('Level complete!','Great job! You collected '+world.stars.filter(s=>s[2]).length+' of '+world.stars.length+' stars. Ready for the next challenge?','Next level',()=>loadLevel(current+1));else showPanel('You win! 🎉','You completed all 5 levels of Bounce Adventure!','Play again',()=>loadLevel(0))}
 camera=Math.max(0,Math.min(world.length-W,player.x-W*.35))}
 function frame(t){let dt=Math.min((t-last)/1000||0,.033);last=t;update(dt);draw();requestAnimationFrame(frame)}
-showPanel('Bounce Adventure','Collect the golden stars, avoid the spikes and reach the glowing portal. You have 5 levels to beat!','Start game',()=>loadLevel(0));requestAnimationFrame(frame);
+loadLevel(0);showPanel('Bounce Adventure','Collect the golden stars, avoid the spikes and reach the glowing portal. You have 5 levels to beat!','Start game',()=>loadLevel(0));requestAnimationFrame(frame);
 })();
 </script>
 </body>
